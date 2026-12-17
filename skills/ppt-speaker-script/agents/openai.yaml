@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT 逐屏讲稿"
+  short_description: "根据演示文稿逐页逐次写出可照读的讲解稿，核对动画、视频、停顿和过渡"
+  default_prompt: "请用 $ppt-speaker-script 按这份课件的放映顺序写完整逐字稿，注明每一步操作和台词。"

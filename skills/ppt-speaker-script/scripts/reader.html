@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<style>
+:root{--size:clamp(24px,3vw,42px);color:#193149;background:#faf8f2;font:18px/1.6 "Microsoft YaHei",sans-serif}
+body{max-width:1000px;margin:auto;padding:0 4vw 6rem}
+nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#faf8f2;padding:12px 0}
+nav{position:sticky;top:0;border-bottom:1px solid #d3ded8}
+section{position:fixed;bottom:0;width:92vw;max-width:1000px;border-top:1px solid #d3ded8}
+button,select{font:inherit;padding:6px 11px;border:1px solid #b2c9bd;border-radius:7px;background:white;color:#145958;max-width:100%;cursor:pointer}
+#next{background:#095953;color:white}button:disabled{opacity:.4}
+header,footer,summary{color:#09625c}summary{cursor:pointer}header{margin-top:1.2em;font-weight:bold}
+aside{color:#506070;font-size:1.1rem}strong{color:#ab3e26;font-size:.82em}
+h2{font-size:calc(var(--size)*.74);margin:.5em 0;color:#824811}div{font-size:var(--size);margin:.6em 0}
+footer{margin-top:1rem;font-size:calc(var(--size)*.8)}
+div,aside,h2,footer,details{white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:1em}
+@media(max-width:550px){nav{gap:4px}select{width:100%}section{gap:6px}button{padding:6px 9px}}
+</style>
+<nav><select aria-label="跳到课件页" id="pages">@@options@@</select>
+<button id="minus" aria-label="缩小字号">字−</button><button id="plus" aria-label="放大字号">字＋</button><span id="count" aria-live="polite"></span></nav>
+<details><summary>@@title@@ · 录前提示</summary>@@prep@@
+左右键只切换本提词器，不控制课件。放映和提词器分开操作。</details>
+<main>@@cards@@</main>
+<section><button id="prev">上一步</button><button id="next">下一步</button><button id="home">本页开头</button></section>
+<script>
+const el=id=>document.getElementById(id),cards=Array.from(document.querySelectorAll('article'));
+let i=0;
+function show(n){
+ cards[i].hidden=true;
+ i=Math.max(0,Math.min(n,cards.length-1));
+ cards[i].hidden=false;
+ el('pages').value=cards[i].dataset.n;
+ el('prev').disabled=i===0;el('next').disabled=i===cards.length-1;
+ el('count').textContent=(i+1)+' / '+cards.length;
+ window.scrollTo(0,0);
+}
+function jump(){show(cards.findIndex(c=>c.dataset.n===el('pages').value))}
+el('pages').onchange=jump;el('home').onclick=jump;
+el('next').onclick=()=>show(i+1);el('prev').onclick=()=>show(i-1);
+function zoom(d){const s=parseFloat(getComputedStyle(cards[i].querySelector('div')).fontSize);
+document.documentElement.style.setProperty('--size',Math.max(18,Math.min(76,s+d))+'px')}
+el('minus').onclick=()=>zoom(-3);el('plus').onclick=()=>zoom(3);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(i+(e.key==='ArrowRight'?1:-1))}});
+show(0);
+</script></html>

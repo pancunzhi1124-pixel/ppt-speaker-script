@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.ppt*
+*.doc*
+*.pdf
+*.mp4
+*.json
+*.lock
+*.html
+!skills/ppt-speaker-script/scripts/reader.html
+outputs/
+personal/
+work/
+.env*
